@@ -688,12 +688,22 @@ RSpec.describe "Contracts:" do
   end
 
   describe "functype" do
+    [Contracts, Contracts::Core].each do |mixin|
+      it "does not redefine functype when including #{mixin}" do
+        verbose = $VERBOSE
+        $VERBOSE = true
+        expect { Class.new { include mixin } }.not_to output(/functype/).to_stderr
+      ensure
+        $VERBOSE = verbose
+      end
+    end
+
     it "should correctly print out a instance method's type" do
-      expect(@o.functype(:double)).not_to eq("")
+      expect(@o.functype(:double)).to eq("double :: Num => Num")
     end
 
     it "should correctly print out a class method's type" do
-      expect(A.functype(:a_class_method)).not_to eq("")
+      expect(A.functype(:a_class_method)).to eq("a_class_method :: Num => Num")
     end
   end
 

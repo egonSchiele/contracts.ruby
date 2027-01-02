@@ -39,6 +39,10 @@ module Contracts
         end
       RUBY
 
+      # The engine also includes Core in the singleton class. Its instance
+      # method would be overwritten by the owner's class method above.
+      return if base.singleton_class?
+
       base.class_eval do
         def functype(funcname)
           contracts = Engine.fetch_from(self.class).decorated_methods_for(:instance_methods, funcname)
